@@ -16,8 +16,8 @@ __global__ void mysgemm(int m, int n, int k, const float *A, const float *B, flo
      ********************************************************************/
 
     // INSERT KERNEL CODE HERE
-    __shared__ float tileA[TILE_SIZE][TILE_SIZE];
-    __shared__ float tileB[TILE_SIZE][TILE_SIZE];
+    __shared__ float tileA[TILE_SIZE][TILE_SIZE];   // actual 2 D shared-memory array w/ 256 floats
+    __shared__ float tileB[TILE_SIZE][TILE_SIZE];   // each element in the tile is a float that we do matrix multiplication on
 
     int row = blockIdx.y * TILE_SIZE + threadIdx.y;
     int col = blockIdx.x * TILE_SIZE + threadIdx.x;
@@ -25,8 +25,8 @@ __global__ void mysgemm(int m, int n, int k, const float *A, const float *B, flo
 
     int numTiles = (k + TILE_SIZE - 1) / TILE_SIZE;
 
-    for (int tile = 0; tile < numTiles; ++tile) {
-        int aCol = tile * TILE_SIZE + threadIdx.x;
+    for (int tile = 0; tile < numTiles; ++tile) {       // For each tile, load the corresponding elements of A and B into shared memory
+        int aCol = tile * TILE_SIZE + threadIdx.x;      // so this is just one element of the current tile (together with next row)
         int bRow = tile * TILE_SIZE + threadIdx.y;
 
         tileA[threadIdx.y][threadIdx.x] =
