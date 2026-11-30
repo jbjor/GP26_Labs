@@ -26,10 +26,12 @@ __global__ void mysgemm(int m, int n, int k, const float *A, const float *B, flo
 
     float sum = 0.0f;
     for (unsigned int i = 0; i < k; i++) {          // A: m x k, B: k x n;     C: m x n
-        sum += A[row * k + i] * B[i * n + col];
-    }
+        sum += A[row * k + i] * B[i * n + col];     // where m is number of rows in A, an k is number of columns in A
+    }                                               // -so m is actually the y coordinate, and n is the x coordinate in A
     C[row * n + col] = sum;
-
+                                    // in memory, each matrix is stored as a one-dimensional sequence of numbers.
+                                    // But we treat that sequence as a 2D matrix by keeping track of its dimensions and
+                                    // calculating each element’s index.
 
 
 }
