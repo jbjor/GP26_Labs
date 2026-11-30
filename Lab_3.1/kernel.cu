@@ -25,7 +25,7 @@ __global__ void mysgemm(int m, int n, int k, const float *A, const float *B, flo
     }
 
     float sum = 0.0f;
-    for (unsigned int i = 0; i < k; i++) {
+    for (unsigned int i = 0; i < k; i++) {          // A: m x k, B: k x n;     C: m x n
         sum += A[row * k + i] * B[i * n + col];
     }
     C[row * n + col] = sum;
