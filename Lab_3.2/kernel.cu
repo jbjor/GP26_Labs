@@ -29,22 +29,29 @@ __global__ void mysgemm(int m, int n, int k, const float *A, const float *B, flo
         int aCol = tile * TILE_SIZE + threadIdx.x;      // so this is just one element of the current tile (together with next row)
         int bRow = tile * TILE_SIZE + threadIdx.y;
 
-        tileA[threadIdx.y][threadIdx.x] =
-            (row < m && aCol < k) ? A[row * k + aCol] : 0.0f;
-        tileB[threadIdx.y][threadIdx.x] =
-            (bRow < k && col < n) ? B[bRow * n + col] : 0.0f;
+        if (row < m && aCol < k) {      // Check if the thread is within the bounds of A
+            tileA[threadIdx.y][threadIdx.x] = A[row * k + aCol];    // sum += A[row * k + i], where aCol = i, so this is just one element of the current tile (together with next if statement)
+        } else {
+            tileA[threadIdx.y][threadIdx.x] = 0.0f;
+        }
 
-        __syncthreads();
+        if (bRow < k && col < n) {
+            tileB[threadIdx.y][threadIdx.x] = B[bRow * n + col];
+        } else {
+            tileB[threadIdx.y][threadIdx.x] = 0.0f;
+        }
 
-        for (int i = 0; i < TILE_SIZE; ++i) {
+        __syncthreads();    // Synchronize threads to ensure all data is loaded into shared memory before proceeding
+
+        for (int i = 0; i < TILE_SIZE; ++i) {   // Perform the multiplication for the current two elements of the ?tile?, and accumulate the result into sum
             sum += tileA[threadIdx.y][i] * tileB[i][threadIdx.x];
         }
 
-        __syncthreads();
+        __syncthreads();      // Synchronize threads again before loading the next tile?
     }
 
-    if (row < m && col < n) {
-        C[row * n + col] = sum;
+    if (row < m && col < n) {   // Check if the thread is within the bounds of the output matrix
+        C[row * n + col] = sum; // Store the result in the output matrix C
     }
 
 
