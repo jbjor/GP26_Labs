@@ -16,8 +16,8 @@ __global__ void mysgemm(int m, int n, int k, const float *A, const float *B, flo
 
     // INSERT KERNEL CODE HERE
     // aka the math
-    unsigned int row = blockIdx.y * blockDim.y + threadIdx.y;
-    unsigned int col = blockIdx.x * blockDim.x + threadIdx.x;
+    unsigned int row = blockIdx.y * blockDim.y + threadIdx.y;   // these are only for the GPUs internal use, they are not the same as the m, n, k variables
+    unsigned int col = blockIdx.x * blockDim.x + threadIdx.x;   // these only affect the GPU's effective use of threads, and how many threads are used to calculate the matrix multiplication
 
     // Check if the thread is within the bounds of the output matrix
     if (row >= m || col >= n) {
