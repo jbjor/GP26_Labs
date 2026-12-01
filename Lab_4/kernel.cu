@@ -62,4 +62,5 @@ __global__ void convolution(Matrix N, Matrix P) {
 
     P.elements[row * P.pitch + col] = sum;
 
+  }
 }

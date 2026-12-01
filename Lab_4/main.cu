@@ -16,7 +16,7 @@ int main(int argc, char *argv[]) {
   Matrix N_d, P_d;
   unsigned imageHeight, imageWidth;
   cudaError_t cuda_ret;
-  dim3 dim_grid, dim_block;
+  dim3 dim_grid, dim_block;   // Grid and block dimensions for kernel launch
 
   /* Read image dimensions */
   if (argc == 1) {
@@ -43,7 +43,7 @@ int main(int argc, char *argv[]) {
   P_h = allocateMatrix(imageHeight, imageWidth);
 
   /* Initialize filter and images */
-  initMatrix(M_h);
+  initMatrix(M_h);  // Initialize filter with some random values
   initMatrix(N_h);
 
   stopTime(&timer);
@@ -73,8 +73,15 @@ int main(int argc, char *argv[]) {
   /* Copy image to device global memory */
   copyToDeviceMatrix(N_d, N_h);
 
-  /* Copy mask to device constant memory */
-  // INSERT CODE HERE
+  /* Copy convolution filter or mask to device constant memory */
+  // INSERT CODE HERE 
+  //__constant__ float M_c[FILTER_SIZE][FILTER_SIZE];
+
+  //__constant__ float filter_c[FILTER_SIZE * FILTER_SIZE];
+
+  // aMemcpyToSymbol(filter_c, filter, FILTER_DIM*FILTER_DIM*sizeof(float));
+  cudaMemcpyToSymbol(M_c, M_h.elements, FILTER_SIZE * FILTER_SIZE * sizeof(float));  // Is M initialized in constant memory?
+
 
   cudaDeviceSynchronize();
   stopTime(&timer);
@@ -86,6 +93,14 @@ int main(int argc, char *argv[]) {
   startTime(&timer);
 
   // INSERT CODE HERE
+  //dim3 dim_grid, dim_block;
+  // Set the grid and block dimensions for the kernel launch
+  dim_block = dim3(BLOCK_SIZE, BLOCK_SIZE);
+  dim_grid = dim3((imageWidth + BLOCK_SIZE - 1) / BLOCK_SIZE, (imageHeight + BLOCK_SIZE - 1) / BLOCK_SIZE);
+
+  // Launch the convolution kernel with the specified grid and block dimensions
+  // convolution(N_d, P_d);
+  Convolution<<<dim_grid, dim_block>>>(N_d, P_d);
 
   cuda_ret = cudaDeviceSynchronize();
   if (cuda_ret != cudaSuccess)

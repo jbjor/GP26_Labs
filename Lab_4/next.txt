@@ -4,5 +4,31 @@
 1. testa göra samma som igår till tiled
 
 0. testa böra göra bara
+	-main.cu done?
+
+
 
 x. läs igenom koden?
+
+constant memory? ctrl f i mem lect notes/slides
+
+repeat read 3.2. kernel code 				0.
+	-compare w/ new?
+
+läs igenom givna kommentarer i kernel.cu		1.
+
+jämför med AI och given kernel kod			2.
+
+
+-what tf is M ?
+	-try compiling?
+	-ask AI? 
+
+-is the filter randomized?
+	-see support.cru?
+
+
+e dim3 global variabel?
+
+
+LÄS LILIUS MAIL SVAR
