@@ -17,7 +17,19 @@ repeat read 3.2. kernel code 				0.
 
 läs igenom givna kommentarer i kernel.cu		1.
 
-jämför med AI och given kernel kod			2.
+jämför med AI och given kernel kod			2.	N
+	-slide 12 lect 9 slides
+	-fråga ai ti jämföra example.cu å dens eget förslat i kernel.cu
+		-Va e skillnaden? Vilka saker tar inte example.cu i beaktan?
+
+
+I headerfilen support.h !! :
+
+Output tile: TILE_SIZE = 12
+Filter: 5 × 5
+Filter radius: FILTER_SIZE / 2 = 2
+Shared-memory tile: BLOCK_SIZE = 12 + 5 - 1 = 16
+Halo: 2 pixels on every side
 
 
 
@@ -27,5 +39,3 @@ jämför med AI och given kernel kod			2.
 
 e dim3 global variabel?					13.
 
-
-LÄS LILIUS MAIL SVAR
