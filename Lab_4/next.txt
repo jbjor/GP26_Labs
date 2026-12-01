@@ -20,15 +20,12 @@ läs igenom givna kommentarer i kernel.cu		1.
 jämför med AI och given kernel kod			2.
 
 
--what tf is M ?
-	-try compiling?
-	-ask AI? 
 
--is the filter randomized?
+-is the filter randomized?				99.
 	-see support.cru?
 
 
-e dim3 global variabel?
+e dim3 global variabel?					13.
 
 
 LÄS LILIUS MAIL SVAR
