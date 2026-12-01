@@ -38,7 +38,7 @@ __global__ void convolution(Matrix N, Matrix P) {   // input image N, output ima
   __shared__ float tile[BLOCK_SIZE][BLOCK_SIZE];   // actual 2 D shared-memory array w/ 256 floats
                                                    // only one needed this time, as the filter is already in constant memory
 
-  int row = blockIdx.y * TILE_SIZE + threadIdx.y; // Compute the row index of the output image P that this thread will compute
+  int row = blockIdx.y * TILE_SIZE + threadIdx.y; // Compute the row index of the *output* image P that this thread will compute
   int col = blockIdx.x * TILE_SIZE + threadIdx.x;
 
   // Cooperatively load the input tile, including the halo needed by the filter.
