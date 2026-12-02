@@ -26,6 +26,7 @@ jämför med AI och given kernel kod			2.	N
 just re-read example w/ comments, then implement it
 	-then can improve w/ more from ais version
 -just hard code w/ the padding etc above, uncomment the below stuff, right?
+-kernel copy 2 as backup
 
 
 I headerfilen support.h !! :
