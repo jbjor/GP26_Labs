@@ -1,3 +1,4 @@
+#include "support.h"
 
 __constant__ float M_c[FILTER_SIZE][FILTER_SIZE];
 
@@ -46,7 +47,7 @@ __global__ void convolution(Matrix N, Matrix P) {   // input image N, output ima
   int threadCount = blockDim.x * blockDim.y;
   int tileElementCount = BLOCK_SIZE * BLOCK_SIZE;
 
-  for (int index = threadId; index < tileElementCount; index += threadCount) {
+  for (int index = threadId; index < tileElementCount; index += threadCount) {  // threadcount
     int tileRow = index / BLOCK_SIZE;
     int tileCol = index % BLOCK_SIZE;
 
