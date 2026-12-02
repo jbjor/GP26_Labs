@@ -47,9 +47,9 @@ __global__ void convolution(Matrix N, Matrix P) {   // input image N, output ima
   int threadCount = blockDim.x * blockDim.y;
   int tileElementCount = BLOCK_SIZE * BLOCK_SIZE;
 
-  for (int index = threadId; index < tileElementCount; index += threadCount) {  // threadcount
-    int tileRow = index / BLOCK_SIZE;
-    int tileCol = index % BLOCK_SIZE;
+  for (int index = threadId; index < tileElementCount; index += threadCount) {  // why is threadcount used? Because we need to load the halo as well, so we need to load more than just the TILE_SIZE x TILE_SIZE elements
+    int tileRow = index / BLOCK_SIZE;   // why is this used?  because we need to load the halo as well, so we need to load more than just the TILE_SIZE x TILE_SIZE elements
+    int tileCol = index % BLOCK_SIZE;   // why is this used?  because we need to load the halo as well, so we need to load more than just the TILE_SIZE x TILE_SIZE elements
 
     int inputRow = blockIdx.y * TILE_SIZE + tileRow - FILTER_SIZE / 2;
     int inputCol = blockIdx.x * TILE_SIZE + tileCol - FILTER_SIZE / 2;
