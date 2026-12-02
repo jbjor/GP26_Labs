@@ -103,7 +103,7 @@ int main(int argc, char *argv[]) {
 
   // Launch the convolution kernel with the specified grid and block dimensions
   // convolution(N_d, P_d);
-  Convolution<<<dim_grid, dim_block>>>(N_d, P_d);
+  convolution<<<dim_grid, dim_block>>>(N_d, P_d);  // Gotta have the <<< >>> syntax for kernel launch w/ parallelism
 
   cuda_ret = cudaDeviceSynchronize();
   if (cuda_ret != cudaSuccess)
