@@ -27,6 +27,7 @@ __global__ void mysgemm(int m, int n, int k, const float *A, const float *B, flo
                                                     // the input matrices
 
     for (int tile = 0; tile < numTiles; ++tile) {   // For each output value, load an element of A and B into shared memory for multiplication
+                                                    
         int aCol = tile * TILE_SIZE + threadIdx.x;  // so this is just one element of the current output value calculation
         int bRow = tile * TILE_SIZE + threadIdx.y;  // (together with this row)
 
