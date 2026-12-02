@@ -1,6 +1,23 @@
+1. What is the floating-point computation rate for the GPU kernel in this application?
+How does it scale with the size of the input image? To answer this question, try mul-
+tiple sized inputs and calculate the rate for each using the timing measurements pro-
+vided in the code. Make sure to justify your choice of input sizes.
+
+-read 3.1 answers.txt
+-slide 4 onw, lect 8
+-also slide 6 at lect 5 slides
+
+Floating Point Operations per Byte loaded
+	-how many tiles, * how many elements * B float
 
 
 see slide 21 in lect 9 slides
+
+2. What percentage of time is spent as overhead for using the GPU? Consider as over-
+head: device memory allocation time and memory copy time to and from the device.
+Do not include problem setup time or result verification time in your calculations of
+overhead or total execution time. Try this with multiple input sizes and explain how
+the overhead scales with the size of your input?
 
 
 
