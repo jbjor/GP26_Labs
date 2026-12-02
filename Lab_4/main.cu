@@ -95,8 +95,11 @@ int main(int argc, char *argv[]) {
   // INSERT CODE HERE
   //dim3 dim_grid, dim_block;
   // Set the grid and block dimensions for the kernel launch
-  dim_block = dim3(BLOCK_SIZE, BLOCK_SIZE);
-  dim_grid = dim3((imageWidth + BLOCK_SIZE - 1) / BLOCK_SIZE, (imageHeight + BLOCK_SIZE - 1) / BLOCK_SIZE);
+  //dim_block = dim3(BLOCK_SIZE, BLOCK_SIZE);
+  //dim_grid = dim3((imageWidth + BLOCK_SIZE - 1) / BLOCK_SIZE, (imageHeight + BLOCK_SIZE - 1) / BLOCK_SIZE);
+  dim_block = dim3(TILE_SIZE, TILE_SIZE);
+  dim_grid = dim3((imageWidth + TILE_SIZE - 1) / TILE_SIZE,
+                  (imageHeight + TILE_SIZE - 1) / TILE_SIZE);
 
   // Launch the convolution kernel with the specified grid and block dimensions
   // convolution(N_d, P_d);
