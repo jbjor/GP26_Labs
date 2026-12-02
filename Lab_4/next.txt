@@ -27,6 +27,7 @@ just re-read example w/ comments, then implement it
 	-then can improve w/ more from ais version
 -just hard code w/ the padding etc above, uncomment the below stuff, right?
 -kernel copy 2 as backup
+why are we adding the threadcount in each iteration? why not just +=1 
 
 
 I headerfilen support.h !! :
@@ -37,6 +38,12 @@ Filter radius: FILTER_SIZE / 2 = 2
 Shared-memory tile: BLOCK_SIZE = 12 + 5 - 1 = 16
 Halo: 2 pixels on every side
 
+Idk, funkar
+
+answers, aka Step 5.
+	-använd gamla egna som botten
+	-elr hitta nån calc från nån slide?
+		-kan ju söka slides nu
 
 
 -is the filter randomized?				99.
