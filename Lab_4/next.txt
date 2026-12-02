@@ -23,6 +23,11 @@ jämför med AI och given kernel kod			2.	N
 		-Va e skillnaden? Vilka saker tar inte example.cu i beaktan?
 
 
+just re-read example w/ comments, then implement it
+	-then can improve w/ more from ais version
+-just hard code w/ the padding etc above, uncomment the below stuff, right?
+
+
 I headerfilen support.h !! :
 
 Output tile: TILE_SIZE = 12
