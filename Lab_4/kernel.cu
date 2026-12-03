@@ -39,12 +39,13 @@ __global__ void convolution(Matrix N, Matrix P) {   // input image N, output ima
   __shared__ float tile[BLOCK_SIZE][BLOCK_SIZE];   // actual 2 D shared-memory array w/ 256 floats
                                                    // only one needed this time, as the filter is already in constant memory
 
-  int row = blockIdx.y * TILE_SIZE + threadIdx.y; // Compute the row index of the *output* image P that this thread will compute
-  int col = blockIdx.x * TILE_SIZE + threadIdx.x;
+  int row = blockIdx.y * TILE_SIZE + threadIdx.y; // Compute the row of the *output* image P that this thread will compute
+  int col = blockIdx.x * TILE_SIZE + threadIdx.x; // We are fetching the row/columns that is stored in a large 1D array in actual memory
+                                                  // see matrix multiplication.txt
 
   // Cooperatively load the input tile, including the halo needed by the filter.
-  int threadId = threadIdx.y * blockDim.x + threadIdx.x;  
-  int threadCount = blockDim.x * blockDim.y;
+  int threadId = threadIdx.y * blockDim.x + threadIdx.x;  // Compute the thread's unique 1D ID within the block.
+  int threadCount = blockDim.x * blockDim.y;  // blockDim.x and y = 16, which includes the halo
   int tileElementCount = BLOCK_SIZE * BLOCK_SIZE;
 
   for (int index = threadId; index < tileElementCount; index += threadCount) {  // why is threadcount used? Because we need to load the halo as well, so we need to load more than just the TILE_SIZE x TILE_SIZE elements
