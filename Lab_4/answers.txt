@@ -10,6 +10,21 @@ vided in the code. Make sure to justify your choice of input sizes.
 Floating Point Operations per Byte loaded
 	-how many tiles, * how many elements * B float
 
+någo * 12
+Let's take as an example an easy image that fits exactly the on block, so 16^2 = 256 pixels
+
+-after loading the data for a block, or the tile plus halo
+	-we can cover the whole tile with convolution 5 * 5 masks
+	-> therefore we can do 12*12 convolution operations on one block
+		-one convolution operation is 5*5*2 operations, times 2 comes from adding the up the current pixel result.
+-so all in all, 12 * 12 * 5 * 5 * 2 = 7200 operations on a block
+
+-we load 256 * float size = 256 * 4 B = 1024 B for this
+
+-so Floating Point Operations per Byte loaded becomes
+	7200 / 1024 B =~ 7,03 / B
+
+
 
 see slide 21 in lect 9 slides
 
