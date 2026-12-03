@@ -52,18 +52,18 @@ __global__ void convolution(Matrix N, Matrix P) {   // input image N, output ima
     int tileRow = index / BLOCK_SIZE;   // why is this used?  because we need to load the halo as well, so we need to load more than just the TILE_SIZE x TILE_SIZE elements
     int tileCol = index % BLOCK_SIZE;   // why is this used?  because we need to load the halo as well, so we need to load more than just the TILE_SIZE x TILE_SIZE elements
 
-    int inputRow = blockIdx.y * TILE_SIZE + tileRow - FILTER_SIZE / 2;
+    int inputRow = blockIdx.y * TILE_SIZE + tileRow - FILTER_SIZE / 2; // Compute the row index of the input image N that corresponds to this tile element
     int inputCol = blockIdx.x * TILE_SIZE + tileCol - FILTER_SIZE / 2;
 
-    if (inputRow >= 0 && inputRow < N.height && inputCol >= 0 && inputCol < N.width) {
+    if (inputRow >= 0 && inputRow < N.height && inputCol >= 0 && inputCol < N.width) {  // Check if the input pixel is within the bounds of the input image N
       tile[tileRow][tileCol] =
-          N.elements[inputRow * N.pitch + inputCol];
+          N.elements[inputRow * N.pitch + inputCol];  // Load the input image pixel into shared memory tile
     } else {
-      tile[tileRow][tileCol] = 0.0f;
+      tile[tileRow][tileCol] = 0.0f;  // Handle out-of-bounds pixels by setting them to zero (zero-padding)
     }
   }
 
-  __syncthreads();
+  __syncthreads();  // Synchronize threads to ensure all data is loaded into shared memory before proceeding
 
   // Apply the filter to this thread's output pixel.
   if (row < P.height && col < P.width) {
@@ -71,12 +71,11 @@ __global__ void convolution(Matrix N, Matrix P) {   // input image N, output ima
 
     for (int i = 0; i < FILTER_SIZE; ++i) {
       for (int j = 0; j < FILTER_SIZE; ++j) {
-        sum += M_c[i][j] *
-               tile[threadIdx.y + i][threadIdx.x + j];
+        sum += M_c[i][j] * tile[threadIdx.y + i][threadIdx.x + j];  // Access the filter from constant memory and the input tile from shared memory
       }
     }
 
-    P.elements[row * P.pitch + col] = sum;
+    P.elements[row * P.pitch + col] = sum;  // Write the computed value to the output image P
 
   }
 }
