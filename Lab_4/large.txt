@@ -1,0 +1,9 @@
+
+Setting up the problem...1.035291 s
+    Image: 6000 x 10000
+    Mask: 5 x 5
+Allocating device variables...0.829199 s
+Copying data from host to device...0.000900 s
+Launching kernel...0.000628 s
+Copying data from device to host...0.014543 s
+Verifying results...TEST PASSED
