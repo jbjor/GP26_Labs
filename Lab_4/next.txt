@@ -40,7 +40,18 @@ Halo: 2 pixels on every side
 
 Idk, funkar
 
-answers, aka Step 5.
+först läs igenom kod, sätt kommentarer			0.
+	-fösök använda 'reqs' i början av kernel.cu
+	-förstpr va som händer, -> lättare me step 5.
+	-använd ai om int förstår
+
+In CUDA, this line converts a thread’s position inside the grid into a position in the array:
+I.e the matrix is converted into a 1-D memory position using row-major indexing.
+We need use these then for row and column coordinates, which are easier for us humans to think with.
+
+Why cant we use 
+
+answers, aka Step 5.					1.
 	-använd gamla egna som botten
 	-elr hitta nån calc från nån slide?
 		-kan ju söka slides nu
