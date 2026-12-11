@@ -1,0 +1,20 @@
+chat in GP26 labs
+
+
+#attachment:kernel.cu In what memory will the output elements (so variable C) be?
+	-device global memory
+
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\johan\\Documents\\GitHub\\GP26_Labs\\Lab_2\\kernel.cu"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\johan\\Documents\\GitHub\\GP26_Labs\\Lab_2\\main.cu"
+}
+
+`C` points to **GPU device global memory**: the kernel receives `c_d`, which is allocated with `cudaMalloc`. Each valid thread writes its result to `C[idx]` there. Afterwards, `cudaMemcpy` copies the results into `C_h` in **host (CPU) memory**.
+
+
