@@ -1,0 +1,9 @@
+
+
+After each finished game state, save the long 1D array of the 2 D field.
+	-as a text string
+	-into a new array of X last game states
+	-hashing to compare to previous states (to catch the loop)
+	-could pack the bits into bytes
+
+Later copy back to host?
