@@ -1,4 +1,4 @@
-chat in GP26 labs
+-chat in GP26 labs
 
 
 #attachment:kernel.cu In what memory will the output elements (so variable C) be?

@@ -7,3 +7,14 @@ After each finished game state, save the long 1D array of the 2 D field.
 	-could pack the bits into bytes
 
 Later copy back to host?
+
+Write c code that saves a long 1 D array as a text string. 
+The array elements will only include 1s and zeros. The saved strings are saved in an array with
+a length of ten. Keep track of the next index of the array and start overwriting the last one when there
+are too many saves. 
+
+Also mirror another save array which calculates the hash of the corresponding text string saves.
+Keep comparing the newest hash to the other hashes. Set boolean gameLoops to true if any hash matches are found.
+
+
+Pack the "bits" of the saved text strings into bytes to save on memory.
