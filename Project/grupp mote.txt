@@ -1,0 +1,19 @@
+assumes gamestate array of integers
+
+After each finished game state, save the long 1D array of the 2 D field.
+	-as a text string
+	-into a new array of X last game states
+	-hashing to compare to previous states (to catch the loop)
+	-could pack the bits into bytes
+
+
+Kod för att spara spelets states - (gameState.c)
+
+-antar array av integers, alltså minnet där hela 2 D spelets celler är sparade som en enda stor array
+    -alt spara från 2 D? -knappast, låter skit
+
+-sparar som text sträng
+-sparar de 10 senaste states för tillfälle
+-sparar också motsvarande hashes för att hitta loop
+
+-> kan senare packa ettorna å nollorna som bytes för att spara minne
