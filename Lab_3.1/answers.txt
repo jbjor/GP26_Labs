@@ -1,11 +1,6 @@
 1. How many times is each element of each input matrix loaded during the execution of
 the kernel?
 
-For a square matrix of size m
-	-m^2 times, as each element in each input matrix is part of the all the other elements outputvalue for that exist in the same row and column in the result C matrix (as each input element).
-	In other words, each input element is part of the output of every element on the same row and column as said input element. So this happens every time an output element is calculated, therefore m^2 times.
-
-So for any other size of matrix where m is number of rows and n is number of columns, m * n times.
 
 Revised answer:
 The loop below is difficult to follow as it operates on 2 D matrices converted into 1 D matrices.d
@@ -20,9 +15,6 @@ Each element of matrix A is loaded n times.
 Each element of matrix B is loaded m times.
 
 Where matrix A (m x k) is multiplied by matrix B (k x n) and the result is a matrix with dimensions m x n. 
-
-
-
 
 
 
