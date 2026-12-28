@@ -3,42 +3,44 @@ How does it scale with the size of the input image? To answer this question, try
 tiple sized inputs and calculate the rate for each using the timing measurements pro-
 vided in the code. Make sure to justify your choice of input sizes.
 
+Revised:
 
-Let's take as an example an easy image that fits exactly the on block, so 16^2 = 256 pixels
+The floating-point computation rate for the GPU kernel is calculated with the following formula:
 
--after loading the data for a block, or the tile plus halo
-	-we can cover the whole tile with convolution 5 * 5 masks
-	-> therefore we can do 12*12 convolution operations on one block
-		-one convolution operation is 5 * 5 * 2 operations, times 2 comes from adding the up the current pixel result.
--so all in all, 12 * 12 * 5 * 5 * 2 = 7200 operations on a block
+	image pixels × floating point operations per pixel ÷ kernel time
 
--we load 256 * float size = 256 * 4 B = 1024 B for this
-
--so Floating Point Operations per Byte loaded becomes
-	7200 / 1024 B =~ 7,03 / B
+where floating point operations per pixel is:
+	-each filter has 5 * 5 elements
+	-each element needs both a multiplication and an addition operation
+-> total is 5 * 5 * 2 = 50 floating point operations per pixel
 
 
-I assume what is wanted further is the kernel launch time compared to copying data from host to device.
-I chose the following sizes as they are 10x more or less than one of the others.
+Scaling differences:
+I chose the following sizes as they are 10x more or less than the others. The pixel count difference between adjacent sizes is a hundred fold, as 10 times the size would not keep the aspect ratio of the image.
 
-For size 60 * 100:
+1. For size 60 * 100:
         - The kernel time is 0.000053 s
-        - The loading time is 0.000246 s
-        - The floating point computation rate (kernel time / loading time) is 21.54 %
+        - The floating point computation rate is image pixels × floating point operations per pixel ÷ kernel time :
+		(60 * 100 * 50 FLOPs (not FLOPS)) / 0.000053 s ~= 5,66 GFLOPS
 
-For size 600 * 1000:
+2. For size 600 * 1000:
         - The kernel time is 0.000059 s
-        - The loading time is 0.000253 s
-        - The floating point computation rate (kernel time / loading time) is 23.32 %
+        - The floating point computation is image pixels × floating point operations per pixel ÷ kernel time :
+		(600 * 1000 * 50 FLOPs (not FLOPS)) / 0.000059 s ~= 508,47 GFLOPS
 
-For size 600 * 1000:
+3. For size 6000 * 10 000:
         - The kernel time is 0.000628 s
-        - The loading time is 0.000900 s
-        - The floating point computation rate (kernel time / loading time) is 69.78 %
-
-Larger images have a higher floating point computation rate or they are more efficient.
+        - The floating point computation is image pixels × floating point operations per pixel ÷ kernel time :
+		(6000 * 10 000 * 50 FLOPs (not FLOPS)) / 0.000628 s ~= 4,78 TFLOPS
 
 
+The approximate ratio between 1. and 2. in GFLOPS is 508,47 / 5,66 ~= 89,84	
+The approximate ratio between 2. and 3. in GFLOPS is 4 780 / 508,47 ~= 9,40
+
+At first, the floating-point computation rate can almost keep up with the scaling, that is, a hundred fold increase in size means almost a hundred fold increase in floating-point computation rate.
+With enough increase, however, the GPU can't keep up and the scaling in floating-point computation rate is reduced ten fold for the hundred fold increase in tasking.
+
+ 
 
 2. What percentage of time is spent as overhead for using the GPU? Consider as over-
 head: device memory allocation time and memory copy time to and from the device.
