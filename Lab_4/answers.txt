@@ -71,6 +71,5 @@ c) For size 6000 * 10 000
 
 Comparing a) and b) yields almost no difference; 0,999969...
 Comparing b) and c) yields slightly more of a difference; 0,999362...
-Therefore, larger input gives smaller overhead. I would imagine this is accentuated with an even larger input 
+Therefore, larger input gives smaller overhead. I would imagine this is accentuated with an even larger input, but I can't connect to roihu at the moment. 
 
-The overhead scales in proportion to the size of the input image matrix. So time taken to set up larger input matrices actually scales faster than the calculation of the convolution process itself. We are indeed memory bound, not compute.
